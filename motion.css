@@ -1,0 +1,126 @@
+/* The static poster remains the fallback for every motion layer. */
+:root{--ease:cubic-bezier(.19,.83,.21,1);--sweep:cubic-bezier(.68,0,.2,1)}
+h1 svg{display:block;width:100%;height:auto;overflow:hidden}
+.line{display:block;overflow:clip;padding:.105em .04em;margin:-.105em -.04em}
+.line b{display:block;font:inherit}
+.receiver{position:relative;transform-origin:20% 75%;filter:drop-shadow(.4vw 1.25vw .95vw #2a0d002b)}
+.turn{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.playing .turn{visibility:visible}
+.playing .phone{visibility:hidden}
+.question{position:relative}
+.signal{width:26vw;height:auto;position:absolute;right:2vw;top:50%;transform:translateY(-50%);fill:#ff503c}
+.signal rect{transform-box:fill-box;transform-origin:center}
+.visual{display:block;overflow:hidden;position:relative}
+#about{position:relative;overflow:clip}
+.thread{position:absolute;left:0;bottom:7vw;width:41vw;height:auto;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.dots i{font-style:normal;display:inline-block}
+@media(max-width:760px){
+  .signal{width:28vw;right:0;top:auto;bottom:0;transform:none}
+  .thread{width:44vw;position:relative;bottom:auto;margin:-8vw 0 -7vw -5vw;display:block}
+  .line{padding-bottom:.13em;margin-bottom:-.13em}
+}
+@media(prefers-reduced-motion:no-preference){
+  /* The letters land in sequence, then the telephone answers. */
+  h1 path{transform-box:fill-box;transform-origin:50% 100%;animation:typeset .9s var(--ease) backwards}
+  h1 path:nth-child(2){animation-delay:65ms}
+  h1 path:nth-child(3){animation-delay:130ms}
+  h1 path:nth-child(4){animation-delay:195ms}
+  h1 path:nth-child(5){animation-delay:260ms}
+  h1 path:nth-child(6){animation-delay:325ms}
+  @keyframes typeset{
+    from{transform:translateY(112%) skewY(10deg) scaleY(.69)}
+    62%{transform:translateY(0) skewY(0deg) scaleY(1.025)}
+    to{transform:none}
+  }
+  header{animation:appear .72s var(--ease) backwards}
+  .receiver{animation:shade .45s .18s backwards;transition:transform .42s var(--ease)}
+  body:has(#brief[open]) .receiver.picked-up{transform:translateY(-10%) rotate(-6deg)}
+  body:has(#brief[open]) .object:has(.picked-up) .rays{opacity:0}
+  .rays{animation:chime .95s .95s var(--ease) backwards}
+  @keyframes chime{
+    0%{opacity:0;transform:scale(0)}
+    25%,70%{opacity:1;transform:rotate(6deg) scale(1.16)}
+    46%{transform:rotate(-8deg) scale(.7)}
+    100%{transform:none}
+  }
+  .answer{animation:note .5s .95s both}
+  @keyframes note{from{opacity:0;translate:10px 0}}
+  .answer path,.thread path{stroke-dasharray:1;stroke-dashoffset:0}
+  .answer path{animation:trace .68s 1.02s var(--sweep) backwards}
+  @keyframes trace{from{stroke-dashoffset:1}}
+  .baseline .line b{animation:line-up .83s .35s var(--ease) backwards}
+  .baseline .line+.line b{animation-delay:.45s}
+  .baseline a{animation:appear .8s .52s var(--ease) backwards}
+  @keyframes line-up{from{translate:0 118%;rotate:3deg}}
+  @keyframes appear{from{opacity:0;translate:0 26px}}
+  .menu i,.pill svg,.close{transition:transform .38s var(--ease)}
+  .close:hover{transform:rotate(90deg)}
+  .pill:hover svg{transform:translate(3px,-3px)}
+  .pill:active{scale:.97}
+  nav a{position:relative}
+  nav a:after{content:'';position:absolute;inset:auto 0 -3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+  nav a:hover:after{transform:scaleX(1);transform-origin:left}
+  nav.open{animation:unfold .4s var(--ease)}
+  nav.open a{animation:appear .4s .08s backwards}
+  nav.open a:nth-child(2){animation-delay:.14s}
+  nav.open a:nth-child(3){animation-delay:.2s}
+  @keyframes unfold{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+  /* These transitions are armed only when the observer is running. */
+  .watch .line b{translate:0 118%;rotate:3deg;transition:translate .9s var(--ease),rotate .9s var(--ease)}
+  .watch .line+.line b{transition-delay:.12s}
+  .watch.in .line b,.watch:focus-within .line b{translate:0 0;rotate:0deg}
+  .in .dots i{animation:bounce .5s .7s ease-out}
+  .in .dots i:nth-child(2){animation-delay:.83s}
+  .in .dots i:nth-child(3){animation-delay:.96s}
+  @keyframes bounce{50%{translate:0 -.23em}}
+  .thread.in path{animation:trace 1.35s var(--sweep) backwards}
+  .watch:not(h2,.visual,.thread){opacity:0;translate:0 26px;transition:opacity .62s,translate .84s var(--ease)}
+  .watch.in:not(h2,.visual,.thread),.watch:focus-within:not(h2,.visual,.thread){opacity:1;translate:0 0}
+  .visual.watch{clip-path:inset(0 0 100%);transition:clip-path 1s var(--ease)}
+  .visual.watch.in,button:focus .visual.watch{clip-path:inset(0)}
+  .visual.watch img{scale:1.16;transition:scale 1.4s var(--ease)}
+  .visual.watch.in img,button:focus .visual.watch img{scale:1}
+  @media(hover:hover) and (pointer:fine){
+    article button:hover .visual.watch img{scale:1.065}
+    .visual:after{
+      content:'Открыть ↗';position:absolute;left:var(--x,50%);top:var(--y,50%);
+      font-size:17px;font-weight:600;letter-spacing:-.04em;
+      display:grid;place-items:center;pointer-events:none;color:var(--ink);
+      background:var(--paper);width:116px;height:116px;border-radius:50%;
+      translate:-50% -50%;scale:0;rotate:-15deg;transition:scale .36s var(--ease),rotate .5s var(--ease)
+    }
+    .visual:hover:after{scale:1;rotate:0deg}
+    .visual:hover{cursor:pointer}
+  }
+  @supports (animation-timeline:view()){
+    @keyframes depth{from{transform:translateY(-4%) scale(1.1)}to{transform:translateY(4%) scale(1.1)}}
+    .visual img{animation:depth linear both;animation-timeline:view()}
+    @keyframes recede{to{opacity:.08;transform:translateY(25%) scale(.91)}}
+    h1{animation:recede linear both;animation-timeline:view();animation-range:exit 0% exit 98%}
+    @keyframes pulse{0%,100%{scale:1 .15}30%{scale:1 .82}50%{scale:1 .42}72%{scale:1 1}}
+    .signal rect{animation:pulse linear both;animation-timeline:view();animation-range:entry var(--phase) exit 100%}
+  }
+  details::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+  details[open]::details-content{block-size:auto}
+  summary:after,details[open] summary:after{content:'';width:.75em;height:.75em;flex:none;background:linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;transition:rotate .48s var(--ease),background-size .38s}
+  details[open] summary:after{rotate:180deg;background-size:100% 2px,2px 0}
+  dialog[open]{animation:connect .5s var(--ease)}
+  #brief[open]{animation:pick-up .54s var(--ease)}
+  @keyframes pick-up{from{transform:translateX(100%)}}
+  #brief[open] .call-bar img{animation:mark-turn .7s var(--ease)}
+  @keyframes mark-turn{from{transform:rotate(-135deg)}}
+  #brief[open] #topic label{animation:appear .43s var(--delay,.11s) var(--ease) backwards}
+  #topic label:nth-of-type(2){--delay:.15s}
+  #topic label:nth-of-type(3){--delay:.19s}
+  #topic label:nth-of-type(4){--delay:.23s}
+  dialog[open]::backdrop{animation:shade .36s ease-out}
+  @keyframes shade{from{opacity:0}}
+  @keyframes connect{from{opacity:0;transform:translateY(50px) scale(.92) rotate(-1.5deg)}}
+  .essay,#brief form,#draft{animation:appear .5s .09s var(--ease) backwards}
+  .studyPic{animation:unfold .65s var(--ease)}
+  footer>button:hover svg{transform:rotate(45deg) translateX(.04em)}
+}
+@media(prefers-reduced-motion:reduce){
+  .turn{display:none}
+  .playing .phone{visibility:visible}
+}
